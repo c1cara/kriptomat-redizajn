@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kriptomat redizajn – koncept</title>
+<meta name="description" content="Kriptomati su jedan od najlakših i najbržih načina za kupnju i prodaju kriptoimovine. 15 uređaja u 11 gradova diljem Hrvatske.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: tamni hero i podnožje kao okvir, svijetle sekcije sadržaja između; mreža 12 stupaca, max 1200px */
+:root{
+  --ink:#121920;      /* brand tamna */
+  --ink-2:#1A232C;    /* površine na tamnom */
+  --ink-3:#26323D;    /* linije na tamnom */
+  --lime:#C5F94C;     /* brand limeta */
+  --lime-d:#A9DE2F;
+  --paper:#FFFFFF;
+  --mist:#F4F7EE;     /* svijetla pozadina s naznakom limete */
+  --line:#E2E7DA;
+  --text:#2A343D;
+  --muted:#5E6A74;
+  --muted-d:#93A1AD;  /* sekundarni tekst na tamnom */
+  --display:'Barlow', 'Arial Narrow', Arial, sans-serif;
+  --body:'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --r:14px;
+  --gut:max(20px, env(safe-area-inset-left, 0px));
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);margin:0;line-height:1.08;text-wrap:balance;font-weight:700}
+p{margin:0}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gut);padding-right:max(20px, env(safe-area-inset-right, 0px))}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:18px;height:2px;background:var(--lime-d);border-radius:2px}
+.dark .eyebrow{color:var(--muted-d)}
+.dark .eyebrow:before{background:var(--lime)}
+.h2{font-size:clamp(32px,4.2vw,48px);letter-spacing:-.01em;margin-top:14px}
+.lead{font-size:17px;color:var(--muted);max-width:56ch;margin-top:16px}
+section{padding-block:96px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:10px;font:600 15px/1 var(--body);border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn svg{width:16px;height:16px}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-lime:hover{background:#D4FF6A}
+.btn-ghost{border-color:var(--ink-3);color:#fff}
+.btn-ghost:hover{border-color:var(--muted-d)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+
+/* HEADER */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(18,25,32,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ink-3)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand svg{width:36px;height:36px}
+.brand span{font:700 22px/1 var(--display);color:#fff;letter-spacing:.06em}
+.nav{display:flex;gap:28px;margin-left:auto}
+.nav a{font:500 14px/1 var(--body);color:#C7D0D8;transition:color .2s}
+.nav a:hover{color:var(--lime)}
+.top-r{display:flex;align-items:center;gap:16px}
+.lang{display:flex;border:1px solid var(--ink-3);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted-d);font:600 12px/1 var(--body);padding:8px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink-3);color:#fff}
+.top .btn{height:40px;padding:0 16px;font-size:14px}
+.burger{display:none;background:none;border:1px solid var(--ink-3);border-radius:8px;width:40px;height:40px;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.mnav{display:none}
+
+/* HERO */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding-block:88px 0}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
+.hero:after{content:"";position:absolute;right:-12%;top:-20%;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(197,249,76,.16),rgba(197,249,76,0) 62%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(46px,6.6vw,84px);letter-spacing:-.015em;text-transform:uppercase;line-height:.98;margin-top:22px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.sub{font-size:18px;color:#BAC5CF;max-width:46ch;margin-top:24px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink-3);background:var(--ink-2);border-radius:999px;padding:7px 14px 7px 8px;font:500 13px/1 var(--body);color:#C7D0D8}
+.badge b{background:var(--lime);color:var(--ink);font:700 11px/1 var(--body);letter-spacing:.06em;padding:5px 8px;border-radius:999px}
+
+.hero .wrap.stats-wrap{display:block}
+.stats{position:relative;z-index:1;margin-top:80px;border-top:1px solid var(--ink-3);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:28px 24px 32px 0}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--ink-3)}
+.stat .n{font:700 44px/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:22px;color:var(--lime);margin-left:2px}
+.stat .l{font-size:14px;color:var(--muted-d);margin-top:8px}
+
+/* device illustration */
+.device{justify-self:center;width:min(100%,360px);position:relative}
+.device svg{width:100%;height:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+
+/* TRUST */
+.trust{background:var(--mist);border-bottom:1px solid var(--line);padding-block:28px}
+.trust .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:space-between}
+.trust p{font-size:14px;color:var(--muted);max-width:70ch}
+.trust p strong{color:var(--ink);font-weight:600}
+.trust .seal{display:flex;align-items:center;gap:14px;flex:none}
+.seal .ic{width:44px;height:44px;border-radius:10px;background:var(--ink);display:grid;place-items:center;color:var(--lime)}
+.seal .ic svg{width:22px;height:22px}
+.seal div b{display:block;font:700 15px/1.2 var(--display);color:var(--ink);letter-spacing:.02em}
+.seal div span{font-size:12px;color:var(--muted)}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.why{background:#fff;padding:32px 28px 34px}
+.why .ic{width:44px;height:44px;border-radius:10px;background:var(--mist);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.why .ic svg{width:22px;height:22px}
+.why h3{font-size:22px;margin-top:24px}
+.why p{font-size:15px;color:var(--muted);margin-top:10px}
+
+/* STEPS */
+.how{background:var(--mist)}
+.tabs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.tabs button{border:0;background:none;font:600 14px/1 var(--body);color:var(--muted);padding:12px 18px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px 26px;position:relative}
+.steps li:before{content:counter(s,decimal-leading-zero);font:700 14px/1 var(--display);color:var(--ink);background:var(--lime);border-radius:6px;padding:6px 8px;display:inline-block}
+.steps h4{font-size:19px;margin-top:20px}
+.steps p{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* ASSETS */
+.assets{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.acard{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:#fff}
+.acard header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.acard h3{font-size:24px}
+.acard header span{font-size:13px;color:var(--muted)}
+.coins{display:flex;flex-wrap:wrap;gap:8px}
+.coin{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 14px 8px 8px;background:var(--mist)}
+.coin i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--lime);font:700 10px/28px var(--display);text-align:center;font-style:normal;letter-spacing:.02em}
+.coin b{font:600 14px/1 var(--body);color:var(--ink)}
+.coin small{font-size:12px;color:var(--muted)}
+
+/* LIMITS */
+.limits{background:var(--ink);color:#fff}
+.limits .h2{color:#fff}
+.limits .lead{color:var(--muted-d)}
+.lim-grid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:20px;align-items:stretch}
+.lim{border:1px solid var(--ink-3);background:var(--ink-2);border-radius:var(--r);padding:30px 28px}
+.lim .k{font:600 13px/1 var(--body);color:var(--muted-d);letter-spacing:.06em;text-transform:uppercase}
+.lim .v{font:700 46px/1 var(--display);color:#fff;margin-top:18px;font-variant-numeric:tabular-nums}
+.lim .v span{font-size:22px;color:var(--muted-d);margin-left:4px}
+.lim .p{font-size:15px;color:var(--muted-d);margin-top:10px}
+.lim.hl{border-color:var(--lime)}
+.lim.hl .v{color:var(--lime)}
+.reg{background:var(--lime);color:var(--ink);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column}
+.reg h3{font-size:26px}
+.reg ol{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:12px;counter-reset:r}
+.reg li{counter-increment:r;display:flex;gap:12px;font-size:15px;line-height:1.45}
+.reg li:before{content:counter(r);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--lime);font:700 12px/24px var(--display);text-align:center}
+.reg .time{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(18,25,32,.18);padding-top:18px;font-size:14px;flex-wrap:wrap}
+.reg .time b{font:700 20px/1 var(--display)}
+
+/* LOCATIONS */
+.loc-wrap{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start}
+.cities{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;position:sticky;top:96px}
+.cities button{display:flex;width:100%;justify-content:space-between;align-items:center;background:#fff;border:0;border-bottom:1px solid var(--line);padding:15px 20px;font:500 15px/1 var(--body);color:var(--text);cursor:pointer;text-align:left}
+.cities button:last-child{border-bottom:0}
+.cities button span{font:600 12px/1 var(--body);color:var(--muted);background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-variant-numeric:tabular-nums}
+.cities button:hover{background:var(--mist)}
+.cities button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.cities button[aria-pressed="true"] span{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.loc-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.loc{border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;background:#fff;display:flex;flex-direction:column;gap:14px}
+.loc .c{font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.loc h4{font-size:21px;margin-top:6px}
+.loc .tags{display:flex;gap:6px;flex-wrap:wrap}
+.loc .tags span{font:600 12px/1 var(--body);padding:6px 9px;border-radius:6px;background:var(--mist);border:1px solid var(--line);color:var(--ink)}
+.loc .tags span.s{background:var(--ink);border-color:var(--ink);color:var(--lime)}
+.loc a.dir{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--body);color:var(--ink);border-top:1px solid var(--line);padding-top:14px}
+.loc a.dir svg{width:15px;height:15px;transition:transform .2s}
+.loc a.dir:hover svg{transform:translateX(3px)}
+
+/* MISSION */
+.mission{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mission .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.mission blockquote{margin:0;font:600 clamp(26px,3vw,36px)/1.18 var(--display);color:var(--ink);text-wrap:balance}
+.mission blockquote mark{background:linear-gradient(transparent 62%,var(--lime) 62%);color:inherit;padding:0 2px}
+.mission p{color:var(--muted);font-size:16px;margin-top:16px;max-width:52ch}
+
+/* BLOG */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.post{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:border-color .2s}
+.post:hover{border-color:var(--ink)}
+.post .cov{aspect-ratio:16/9;background:var(--ink);position:relative;overflow:hidden}
+.post .cov svg{position:absolute;inset:0;width:100%;height:100%}
+.post .bd{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.post .cat{font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.post h3{font-size:22px;line-height:1.15}
+.post p{font-size:14px;color:var(--muted)}
+.post .more{margin-top:auto;padding-top:8px;font:600 14px/1 var(--body);color:var(--ink);display:flex;align-items:center;gap:8px}
+.post .more svg{width:15px;height:15px}
+
+/* SCAM */
+.scam{padding-block:0 96px}
+.scam-box{border-radius:var(--r);background:var(--ink);color:#fff;padding:36px 40px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.scam-box .ic{width:56px;height:56px;border-radius:12px;border:1px solid var(--lime);display:grid;place-items:center;color:var(--lime)}
+.scam-box .ic svg{width:26px;height:26px}
+.scam-box h3{color:#fff;font-size:26px}
+.scam-box p{color:var(--muted-d);font-size:15px;margin-top:6px;max-width:68ch}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--muted-d);padding-block:72px 32px;font-size:14px}
+.f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+footer h5{font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:0 0 18px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+footer ul a:hover{color:var(--lime)}
+.f-brand p{margin-top:18px;max-width:34ch;line-height:1.6}
+.contact-line{display:flex;flex-direction:column;gap:4px}
+.contact-line b{color:#fff;font:600 16px/1.3 var(--body);user-select:all;font-variant-numeric:tabular-nums}
+.social{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.social a{width:38px;height:38px;border-radius:9px;border:1px solid var(--ink-3);display:grid;place-items:center;color:#C7D0D8;transition:border-color .2s,color .2s}
+.social a:hover{border-color:var(--lime);color:var(--lime)}
+.social svg{width:16px;height:16px}
+.legal{margin-top:56px;padding-top:28px;border-top:1px solid var(--ink-3);display:grid;grid-template-columns:1fr 1fr;gap:28px;font-size:13px;line-height:1.6}
+.legal strong{color:#fff;font-weight:600}
+.bottom{margin-top:28px;padding-top:24px;border-top:1px solid var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+
+/* RESPONSIVE */
+@media (max-width:1080px){
+  .nav{display:none}
+  .burger{display:inline-flex;margin-left:auto}
+  .top .wrap{gap:16px}
+  .top-r .btn{display:none}
+  .mnav[data-open="true"]{display:block;border-top:1px solid var(--ink-3);background:var(--ink)}
+  .mnav .wrap{display:grid;padding-block:12px 20px;height:auto}
+  .mnav a{color:#DCE3E9;font:500 16px/1 var(--body);padding:14px 0;border-bottom:1px solid var(--ink-3)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .lim-grid{grid-template-columns:1fr 1fr}
+  .reg{grid-column:1/-1}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  section{padding-block:72px}
+  .hero{padding-block:56px 0}
+  .hero .wrap{grid-template-columns:1fr}
+  .device{width:min(100%,280px);order:-1;justify-self:start;display:none}
+  .stats{grid-template-columns:repeat(2,1fr);margin-top:56px}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--ink-3)}
+  .assets,.mission .wrap{grid-template-columns:1fr}
+  .mission .wrap{gap:24px}
+  .loc-wrap{grid-template-columns:1fr}
+  .cities{position:static;display:flex;overflow-x:auto;border-radius:12px;scrollbar-width:none}
+  .cities button{flex:none;width:auto;border-bottom:0;border-right:1px solid var(--line);gap:10px;padding:13px 16px}
+  .posts{grid-template-columns:1fr}
+  .scam-box{grid-template-columns:1fr;padding:28px}
+  .legal{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .why-grid,.steps,.lim-grid,.loc-list,.f-grid{grid-template-columns:1fr}
+  .hero h1{font-size:44px}
+  .stat .n{font-size:36px}
+  .stat{padding:22px 12px 24px 0}
+  .stat+.stat{padding-left:16px}
+  .stat:nth-child(3){padding-left:0}
+  .lang{display:none}
+  .acard{padding:22px}
+  .tabs{display:flex}
+  .tabs button{flex:1;padding:12px 10px}
+}
+.concept{background:var(--lime);color:var(--ink);font:600 13px/1.35 var(--body);text-align:center;padding:8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px))}
+.concept b{font-weight:700}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="k-logo" viewBox="0 0 764 764">
+      <rect width="764" height="764" rx="82" fill="#C5F94C"/>
+      <g fill="none" stroke="#121920" stroke-width="108" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M215 221V570"/>
+        <path d="M592 118L346 373L592 629"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- HEADER -->
+<header class="top">
+  <div class="concept"><b>Koncept redizajna.</b> Ovo nije službena stranica Kriptomata ni tvrtke Bitblock d.o.o.</div>
+  <div class="wrap">
+    <a href="#pocetna" class="brand" aria-label="Kriptomat početna">
+      <svg><use href="#k-logo"/></svg><span>KRIPTOMAT</span>
+    </a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <a href="#pocetna">Početna</a>
+      <a href="#o-nama">O nama</a>
+      <a href="#lokacije">Lokacije</a>
+      <a href="#upute">Upute</a>
+      <a href="#naknade">Naknade</a>
+      <a href="#blog">Blog</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="top-r">
+      <div class="lang" role="group" aria-label="Jezik">
+        <button type="button" aria-pressed="true">HR</button><button type="button" aria-pressed="false">EN</button>
+      </div>
+      <a href="#lokacije" class="btn btn-lime">Pronađi kriptomat</a>
+    </div>
+    <button class="burger" id="burger" type="button" aria-label="Izbornik" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="mnav" id="mnav" data-open="false">
+    <div class="wrap">
+      <a href="#pocetna">Početna</a><a href="#o-nama">O nama</a><a href="#lokacije">Lokacije</a><a href="#upute">Upute</a><a href="#naknade">Naknade</a><a href="#blog">Blog</a><a href="#kontakt">Kontakt</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero dark" id="pocetna">
+  <div class="wrap">
+    <div>
+      <span class="badge"><b>MiCA</b>Licencirano i ovlašteno od strane HANFA-e</span>
+      <h1>Kupi, prodaj<br><em>kriptoimovinu</em></h1>
+      <p class="sub">Kriptomati su jedan od najlakših i najbržih načina za kupnju i prodaju kriptoimovine. Gotovinom, na 15 lokacija diljem Hrvatske.</p>
+      <div class="ctas">
+        <a href="#lokacije" class="btn btn-lime">Pronađi najbliži kriptomat <svg><use href="#i-arrow"/></svg></a>
+        <a href="#upute" class="btn btn-ghost">Kako funkcionira</a>
+      </div>
+    </div>
+    <div class="device" aria-hidden="true">
+      <svg viewBox="0 0 360 520">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3642"/><stop offset="1" stop-color="#151D25"/></linearGradient>
+          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2630"/><stop offset="1" stop-color="#0E141A"/></linearGradient>
+        </defs>
+        <rect x="40" y="10" width="280" height="500" rx="26" fill="url(#body)" stroke="#33414E"/>
+        <rect x="40" y="10" width="280" height="64" rx="26" fill="#C5F94C"/>
+        <rect x="40" y="48" width="280" height="26" fill="#C5F94C"/>
+        <use href="#k-logo" x="62" y="24" width="36" height="36"/>
+        <text x="110" y="50" font-family="Barlow, Arial" font-weight="700" font-size="22" letter-spacing="2" fill="#121920">KRIPTOMAT</text>
+        <rect x="68" y="98" width="224" height="172" rx="12" fill="url(#scr)" stroke="#3A4856"/>
+        <text x="86" y="128" font-family="Inter, Arial" font-size="11" fill="#93A1AD">ODABERI TRANSAKCIJU</text>
+        <rect x="86" y="142" width="188" height="44" rx="8" fill="#C5F94C"/>
+        <text x="102" y="169" font-family="Barlow, Arial" font-weight="700" font-size="17" fill="#121920">KUPI</text>
+        <text x="236" y="169" font-family="Barlow, Arial" font-weight="700" font-size="17" fill="#121920">BTC</text>
+        <rect x="86" y="196" width="188" height="44" rx="8" fill="none" stroke="#3A4856"/>
+        <text x="102" y="223" font-family="Barlow, Arial" font-weight="700" font-size="17" fill="#fff">PRODAJ</text>
+        <text x="236" y="223" font-family="Barlow, Arial" font-weight="700" font-size="17" fill="#93A1AD">ETH</text>
+        <rect x="68" y="292" width="100" height="70" rx="10" fill="#0E141A" stroke="#3A4856"/>
+        <rect x="88" y="312" width="30" height="30" fill="none" stroke="#C5F94C" stroke-width="2"/>
+        <rect x="96" y="320" width="14" height="14" fill="#C5F94C"/>
+        <text x="128" y="333" font-family="Inter, Arial" font-size="9" fill="#93A1AD">QR</text>
+        <rect x="186" y="292" width="106" height="70" rx="10" fill="#0E141A" stroke="#3A4856"/>
+        <rect x="200" y="322" width="78" height="8" rx="4" fill="#C5F94C"/>
+        <text x="200" y="350" font-family="Inter, Arial" font-size="9" fill="#93A1AD">GOTOVINA</text>
+        <rect x="68" y="384" width="224" height="10" rx="5" fill="#0E141A" stroke="#3A4856"/>
+        <rect x="68" y="420" width="224" height="64" rx="10" fill="#1F2A34"/>
+        <text x="86" y="447" font-family="Inter, Arial" font-size="10" fill="#93A1AD">TEČAJ BTC / EUR</text>
+        <text x="86" y="470" font-family="Barlow, Arial" font-weight="700" font-size="18" fill="#fff">Uvijek jasno prikazan</text>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap stats-wrap">
+    <div class="stats">
+      <div class="stat"><div class="n">15</div><div class="l">kriptomata u mreži</div></div>
+      <div class="stat"><div class="n">11</div><div class="l">gradova u Hrvatskoj</div></div>
+      <div class="stat"><div class="n">10</div><div class="l">kriptoimovina za kupnju</div></div>
+      <div class="stat"><div class="n">2–3<small>min</small></div><div class="l">za registraciju</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <div class="seal">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><b>HANFA · MiCA registar</b><span>Uredba (EU) 2023/1114</span></div>
+    </div>
+    <p><strong>Kriptomat je brend tvrtke Bitblock d.o.o.</strong>, licencirane i ovlaštene od strane Hrvatske agencije za nadzor financijskih usluga (HANFA) za pružanje usluga povezanih s kriptoimovinom, sukladno Uredbi MiCA.</p>
+  </div>
+</div>
+
+<!-- WHY / NASI UREDAJI -->
+<section id="o-nama">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Naši uređaji</div>
+        <h2 class="h2">Zašto odabrati Kriptomat</h2>
+      </div>
+      <p class="lead">Kriptomati najnovije generacije: jednostavni za korištenje, brzi, s jasno prikazanim tečajevima i korisničkom podrškom kada vam zatreba.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Brzo i jednostavno</h3>
+        <p>Kupnja ili prodaja u nekoliko koraka, bez otvaranja računa na mjenjačnici i bez bankovnih prijenosa.</p>
+      </div>
+      <div class="why">
+        <div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></g></svg></div>
+        <h3>Sigurnost</h3>
+        <p>Regulirano poslovanje pod nadzorom HANFA-e i provjera identiteta sukladno europskim propisima.</p>
+      </div>
+      <div class="why">
+        <div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19h16"/><path d="M7 15V9M12 15V5M17 15v-4"/></g></svg></div>
+        <h3>Transparentne naknade</h3>
+        <p>Tečaj i naknada vidljivi su na zaslonu prije potvrde svake transakcije. Bez skrivenih troškova.</p>
+      </div>
+      <div class="why">
+        <div class="ic"><svg><use href="#i-pin"/></svg></div>
+        <h3>Mreža koja raste</h3>
+        <p>15 uređaja u 11 gradova, na prometnim i lako dostupnim lokacijama. Mrežu stalno širimo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="upute">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Upute</div>
+        <h2 class="h2">Kako funkcionira</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Vrsta transakcije">
+        <button type="button" role="tab" id="tab-buy" aria-selected="true" aria-controls="steps">Kupnja</button>
+        <button type="button" role="tab" id="tab-sell" aria-selected="false" aria-controls="steps">Prodaja</button>
+      </div>
+    </div>
+    <ol class="steps" id="steps" role="tabpanel"></ol>
+  </div>
+</section>
+
+<!-- ASSETS -->
+<section id="naknade">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Podržana kriptoimovina</div>
+        <h2 class="h2">Vodeće kriptoimovine na jednom mjestu</h2>
+      </div>
+      <p class="lead">Aktualni tečaj i naknada prikazuju se na uređaju prije potvrde. Detalji o izračunu cijena dostupni su u dokumentu Metodologija određivanja cijena.</p>
+    </div>
+    <div class="assets">
+      <div class="acard">
+        <header><h3>Kupnja</h3><span>10 kriptoimovina</span></header>
+        <div class="coins" id="buy-coins"></div>
+      </div>
+      <div class="acard">
+        <header><h3>Prodaja</h3><span>5 kriptoimovina</span></header>
+        <div class="coins" id="sell-coins"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIMITS -->
+<section class="limits dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Limiti</div>
+        <h2 class="h2">Registracijom do viših limita</h2>
+      </div>
+      <p class="lead">Kriptomat možete koristiti i bez registracije. Za veće iznose registrirajte se jednom, putem mobitela.</p>
+    </div>
+    <div class="lim-grid">
+      <div class="lim">
+        <div class="k">Neregistrirani korisnici</div>
+        <div class="v">995,00<span>EUR</span></div>
+        <div class="p">u razdoblju od 30 dana</div>
+      </div>
+      <div class="lim hl">
+        <div class="k">Registrirani korisnici</div>
+        <div class="v">9.995,00<span>EUR</span></div>
+        <div class="p">dnevno</div>
+      </div>
+      <div class="reg">
+        <h3>Kako se registrirati</h3>
+        <ol>
+          <li>Upišite broj mobitela na kriptomatu.</li>
+          <li>Otvorite poveznicu koju primite SMS porukom.</li>
+          <li>Pripremite osobnu iskaznicu ili putovnicu, e-mail adresu i snimite selfie.</li>
+          <li>Odgovorite na nekoliko kratkih pitanja.</li>
+        </ol>
+        <div class="time"><span>Potrebno vrijeme</span><b>2–3 minute</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="lokacije">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Lokacije</div>
+        <h2 class="h2">Kriptomat u tvom gradu</h2>
+      </div>
+      <p class="lead">15 kriptomata u 11 gradova. Odaberite grad za popis lokacija i upute do uređaja.</p>
+    </div>
+    <div class="loc-wrap">
+      <div class="cities" id="cities" role="group" aria-label="Odabir grada"></div>
+      <div class="loc-list" id="loc-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Naša misija</div>
+      <blockquote style="margin-top:18px">Kriptoimovinu učiniti <mark>dostupnom svima</mark>, gotovinom i bez komplikacija, u svakom većem gradu u Hrvatskoj.</blockquote>
+    </div>
+    <div>
+      <p>Širimo mrežu kriptomata kako bi kupnja i prodaja kriptoimovine bila jednako jednostavna kao podizanje gotovine. Uz to ulažemo u edukaciju korisnika kroz Kripto Akademiju i blog, jer povjerenje počinje razumijevanjem.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+        <a href="#blog" class="btn btn-dark">Kripto Akademija <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Blog</div>
+        <h2 class="h2">Novosti i edukacija</h2>
+      </div>
+      <a href="#blog" class="btn btn-dark">Svi članci <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="posts">
+      <a class="post" href="#blog">
+        <div class="cov"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#121920"/><g stroke="#26323D"><path d="M0 45h320M0 90h320M0 135h320M80 0v180M160 0v180M240 0v180"/></g><rect x="118" y="46" width="84" height="96" rx="10" fill="none" stroke="#C5F94C" stroke-width="3"/><circle cx="160" cy="80" r="14" fill="none" stroke="#C5F94C" stroke-width="3"/><path d="M136 124c4-14 44-14 48 0" fill="none" stroke="#C5F94C" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div class="bd"><span class="cat">Sigurnost</span><h3>KYC podaci: koji su rizici i kako se zaštititi</h3><p>Zašto se traži provjera identiteta i što trebate znati o zaštiti osobnih podataka.</p><span class="more">Pročitaj <svg><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="post" href="#blog">
+        <div class="cov"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#121920"/><g stroke="#26323D"><path d="M0 45h320M0 90h320M0 135h320M80 0v180M160 0v180M240 0v180"/></g><circle cx="160" cy="90" r="44" fill="none" stroke="#C5F94C" stroke-width="3"/><path d="M178 72a24 24 0 1 0 0 36M138 84h30M138 96h30" fill="none" stroke="#C5F94C" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div class="bd"><span class="cat">Regulativa</span><h3>Digitalni euro: pilot projekt planiran za drugu polovicu 2027.</h3><p>Što digitalni euro jest, što nije i kako se odnosi prema kriptoimovini.</p><span class="more">Pročitaj <svg><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="post" href="#blog">
+        <div class="cov"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#121920"/><g stroke="#26323D"><path d="M0 45h320M0 90h320M0 135h320M80 0v180M160 0v180M240 0v180"/></g><rect x="122" y="40" width="76" height="100" rx="6" fill="none" stroke="#C5F94C" stroke-width="3"/><path d="M138 66h44M138 82h44M138 98h28" stroke="#C5F94C" stroke-width="3" stroke-linecap="round"/><text x="140" y="128" font-family="Barlow, Arial" font-weight="700" font-size="14" fill="#C5F94C">MiCA</text></svg></div>
+        <div class="bd"><span class="cat">Regulativa</span><h3>MiCA 2.0: otvoreno savjetovanje o izmjenama uredbe</h3><p>Pregled najavljenih promjena europskog okvira za kriptoimovinu.</p><span class="more">Pročitaj <svg><use href="#i-arrow"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SCAM WARNING -->
+<div class="scam">
+  <div class="wrap">
+    <div class="scam-box">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3L12 4zM12 10v4M12 17v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <h3>Upozorenje na prijevare</h3>
+        <p>Nikada ne kupujte kriptoimovinu na tuđi zahtjev i ne šaljite je na adresu novčanika koju vam je dala nepoznata osoba. Kriptomat vas nikada neće kontaktirati telefonom radi ulaganja.</p>
+      </div>
+      <a href="#kontakt" class="btn btn-lime">Prijavi sumnju</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a href="#pocetna" class="brand" aria-label="Kriptomat"><svg><use href="#k-logo"/></svg><span>KRIPTOMAT</span></a>
+        <p>Najjednostavniji način kupnje i prodaje kriptoimovine gotovinom, diljem Hrvatske.</p>
+        <div class="social">
+          <a href="https://www.facebook.com" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v6h4v-6h3l1-4h-4V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+          <a href="https://www.instagram.com" aria-label="Instagram"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></g></svg></a>
+          <a href="https://www.youtube.com" aria-label="YouTube"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.5v5l4.2-2.5-4.2-2.5z"/></g></svg></a>
+          <a href="https://x.com" aria-label="X"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+          <a href="https://www.linkedin.com" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 10.5V16M8.5 8v.1M12 16v-5.5M12 13c0-1.8 1-2.6 2.2-2.6s2 .8 2 2.6v3"/></g></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Kontakt</h5>
+        <div style="display:grid;gap:16px">
+          <div class="contact-line"><span>Telefon</span><b>+385 95 5555 321</b><b>+385 95 5555 222</b></div>
+          <div class="contact-line"><span>E-mail</span><b>info@bitblock.hr</b></div>
+        </div>
+      </div>
+      <div>
+        <h5>Kriptomat</h5>
+        <ul>
+          <li><a href="#o-nama">O nama</a></li>
+          <li><a href="#lokacije">Lokacije</a></li>
+          <li><a href="#upute">Upute</a></li>
+          <li><a href="#naknade">Naknade</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#upute">Česta pitanja</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Dokumenti</h5>
+        <ul>
+          <li><a href="#kontakt">Obavijest o privatnosti</a></li>
+          <li><a href="#kontakt">Opći uvjeti poslovanja</a></li>
+          <li><a href="#kontakt">Politika kolačića</a></li>
+          <li><a href="#kontakt">Izjava o sukobu interesa</a></li>
+          <li><a href="#kontakt">Poslovna politika</a></li>
+          <li><a href="#kontakt">Metodologija određivanja cijena</a></li>
+          <li><a href="#kontakt">ESG izvješće o utjecaju na okoliš</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p><strong>Regulatorne informacije.</strong> Kriptomat je brend tvrtke Bitblock d.o.o., koja je licencirana i ovlaštena od strane Hrvatske agencije za nadzor financijskih usluga (HANFA) za pružanje usluga povezanih s kriptoimovinom sukladno Uredbi (EU) 2023/1114 (MiCA) te je upisana u HANFA-in MiCA registar.</p>
+      <p><strong>Upozorenje o rizicima.</strong> Kriptomat nije savjetodavna tvrtka i sadržaj na ovoj stranici služi isključivo u informativne svrhe. Ulaganje u kriptoimovinu nosi visok rizik, uključujući mogućnost gubitka cjelokupnog uloženog iznosa.</p>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Bitblock d.o.o. Sva prava pridržana.</span>
+      <span>Koncept redizajna stranice kriptomat.hr</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // mobilni izbornik
+  var b=document.getElementById('burger'), m=document.getElementById('mnav');
+  b.addEventListener('click',function(){var o=m.dataset.open!=='true';m.dataset.open=o;b.setAttribute('aria-expanded',o);});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.dataset.open='false';b.setAttribute('aria-expanded','false');}});
+  // jezik (vizualni prekidač)
+  document.querySelectorAll('.lang button').forEach(function(x){x.addEventListener('click',function(){document.querySelectorAll('.lang button').forEach(function(y){y.setAttribute('aria-pressed',y===x);});});});
+
+  // upute
+  var steps={
+    buy:[['Odaberite kupnju','Na zaslonu odaberite opciju kupnje i kriptoimovinu koju želite.'],['Provjerite tečaj','Aktualni tečaj i naknada prikazani su prije nastavka.'],['Skenirajte novčanik','Prislonite QR kod adrese svog digitalnog novčanika čitaču.'],['Umetnite gotovinu','Ubacite novčanice. Iznos kriptoimovine izračunava se odmah.'],['Potvrdite','Potvrdite transakciju i preuzmite potvrdu. Kriptoimovina stiže na vaš novčanik.']],
+    sell:[['Odaberite prodaju','Na zaslonu odaberite opciju prodaje i kriptoimovinu koju prodajete.'],['Upišite iznos','Odaberite iznos u eurima koji želite isplatiti.'],['Pošaljite kriptoimovinu','Skenirajte prikazani QR kod i pošaljite točan iznos sa svog novčanika.'],['Pričekajte potvrdu','Nakon potvrde na mreži dobit ćete obavijest za isplatu.'],['Podignite gotovinu','Unesite kod s potvrde i preuzmite gotovinu na kriptomatu.']]
+  };
+  var ol=document.getElementById('steps'), tb=document.getElementById('tab-buy'), ts=document.getElementById('tab-sell');
+  function renderSteps(k){ol.innerHTML=steps[k].map(function(s){return '<li><h4>'+s[0]+'</h4><p>'+s[1]+'</p></li>';}).join('');tb.setAttribute('aria-selected',k==='buy');ts.setAttribute('aria-selected',k==='sell');ol.setAttribute('aria-labelledby',k==='buy'?'tab-buy':'tab-sell');}
+  tb.addEventListener('click',function(){renderSteps('buy')}); ts.addEventListener('click',function(){renderSteps('sell')});
+  renderSteps('buy');
+
+  // kriptoimovine
+  var buy=[['BTC','Bitcoin'],['ETH','Ethereum'],['LTC','Litecoin'],['USDT','Tether','ERC20 · TRC20'],['USDC','USD Coin'],['ADA','Cardano'],['XRP','XRP'],['TRX','Tron'],['DOGE','Dogecoin'],['BNB','BNB']];
+  var sell=[['BTC','Bitcoin'],['ETH','Ethereum'],['LTC','Litecoin'],['USDT','Tether','ERC20 · TRC20'],['USDC','USD Coin']];
+  function coins(list){return list.map(function(c){return '<span class="coin"><i>'+c[0]+'</i><span><b>'+c[1]+'</b>'+(c[2]?' <small>'+c[2]+'</small>':' <small>'+c[0]+'</small>')+'</span></span>';}).join('');}
+  document.getElementById('buy-coins').innerHTML=coins(buy);
+  document.getElementById('sell-coins').innerHTML=coins(sell);
+
+  // lokacije
+  var L=[
+    ['Zagreb','Zrinjevac','Centar grada'],['Zagreb','Avenue Mall','Trgovački centar'],['Zagreb','Okretište Borongaj','Javni prijevoz'],['Zagreb','Glavni kolodvor','Javni prijevoz'],['Zagreb','Supernova Buzin','Trgovački centar'],
+    ['Split','Marmontova ul. 2','Centar grada'],['Rijeka','Robna kuća Ri','Trgovački centar'],['Osijek','Kapucinska ulica 28','Centar grada'],['Zadar','Ulica Zrinsko Frankopanska 9','Centar grada'],
+    ['Pula','Trg Portarata 6','Centar grada'],['Varaždin','Ulica Ivana Gundulića 1','Centar grada'],['Karlovac','Trg bana Petra Zrinskog 3','Centar grada'],['Šibenik','Dalmare Mall','Trgovački centar'],['Slavonski Brod','Supernova Colosseum','Trgovački centar'],['Poreč','Riva Mall','Trgovački centar']
+  ];
+  var cityOrder=['Svi gradovi','Zagreb','Split','Rijeka','Osijek','Zadar','Pula','Varaždin','Karlovac','Šibenik','Slavonski Brod','Poreč'];
+  var cEl=document.getElementById('cities'), lEl=document.getElementById('loc-list'), cur='Svi gradovi';
+  function count(c){return c==='Svi gradovi'?L.length:L.filter(function(x){return x[0]===c}).length;}
+  function renderCities(){cEl.innerHTML=cityOrder.map(function(c){return '<button type="button" aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'<span>'+count(c)+'</span></button>';}).join('');}
+  function renderLocs(){
+    var list=cur==='Svi gradovi'?L:L.filter(function(x){return x[0]===cur});
+    lEl.innerHTML=list.map(function(x){
+      var q=encodeURIComponent('Kriptomat '+x[1]+' '+x[0]);
+      return '<article class="loc"><div><div class="c">'+x[0]+'</div><h4>'+x[1]+'</h4></div><div class="tags"><span class="s">Kupnja i prodaja</span><span>'+x[2]+'</span></div><a class="dir" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Upute do lokacije <svg><use href="#i-arrow"/></svg></a></article>';
+    }).join('');
+  }
+  cEl.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;cur=t.dataset.c;renderCities();renderLocs();});
+  renderCities(); renderLocs();
+})();
+</script>
+</body>
+</html>
